@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subway Surfers Fanpage</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #e7c34d, #e7c34d);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.5em;
+      color: #ff6f00;
+    }
+    .login-area {
+      background: #f9f9f9;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-area input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .section {
+      background: #ffffff;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #ddd;
+      max-width: 900px;
+      width: 100%;
+    }
+    .section h3 {
+      border-left: 5px solid #ff6f00;
+      padding-left: 10px;
+      color: #ff6f00;
+    }
+    .avatar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #fff3e0;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .avatar img {
+      width: 150px;
+      border-radius: 50%;
+      border: 3px solid #ff6f00;
+    }
+    .avatar-desc h2 {
+      margin: 0 0 10px;
+      color: #ff6f00;
+    }
+    iframe, video {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .gallery {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .gallery img {
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px #0003;
+    }
+    .comment {
+      background: #ffe0b2;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+    .comment:hover {
+      transform: scale(1.02);
+    }
+    .comment strong {
+      color: #d84315;
+      font-size: 1.1em;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+    button {
+      background-color: #ff6f00;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e65100;
+    }
+
+    @media (max-width: 600px) {
+      .avatar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .avatar img {
+        width: 120px;
+      }
+      .gallery img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-screen">
+    <section class="login-area">
+      <h3>Entrar na Plataforma</h3>
+      <input id="inputName" type="text" placeholder="Usuário">
+      <input id="inputPassword" type="password" placeholder="Senha (ex: 1234)">
+      <button onclick="login()">Entrar</button>
+    </section>
+  </div>
+
+  <div id="welcome-screen" style="display:none; text-align:center;">
+    <h2 id="welcome-msg" style="color:#ff6f00;"></h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhbIUtPZVVplN47TFTVTl8o7vl-7oOwGwiuQ&s" alt="Subway Surfers Entrada" style="width:100%; max-width:700px; border-radius:15px; box-shadow: 0 0 10px #444;">
+    <br>
+    <button onclick="enterFanpage()">Continuar</button>
+  </div>
+
+  <div id="main-content" style="display:none;">
+    <header>
+      <h1>Subway Surfers Fanpage</h1>
+      <p>Postado por: <strong>@jogadorTopJake</strong></p>
+    </header>
+
+    <section class="avatar">
+      <img src="https://static.wikia.nocookie.net/subwaysurfers/images/c/c8/Jake1.png/revision/latest/scale-to-width-down/1200?cb=20190713210244&path-prefix=pt-br" alt="Avatar Jake">
+      <div class="avatar-desc">
+        <h2>Jake - O Surfista Urbano</h2>
+        <p>Jake é o protagonista do Subway Surfers. Sempre fugindo do inspetor e seu cão, ele domina os trilhos com muito estilo, pulando trens e colecionando moedas pelo mundo!</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Sobre o Jogo</h3>
+      <p><strong>Subway Surfers</strong> é um jogo de corrida infinita em que o jogador deve desviar de obstáculos, pular trens e coletar moedas enquanto foge da polícia. É colorido, rápido e cheio de upgrades!</p>
+      <ul>
+        <li>Lançamento: 2012</li>
+        <li>Gênero: Corrida infinita</li>
+        <li>Disponível para: Android, iOS</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h3>Trailer</h3>
+      <iframe height="400" src="https://www.youtube.com/embed/L_fcrOyoWZ8?start=1" title="Trailer Subway Surfers" frameborder="0" allowfullscreen></iframe>
+    </section>
+
+    <section class="section">
+      <h3>Trilha Sonora</h3>
+      <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_516f6cf00d.mp3?filename=adventure-theme-13276.mp3" loop></audio>
+      <button onclick="toggleMusic()">Tocar/Parar Música</button>
+    </section>
+
+    <section class="section">
+      <h3>Galeria</h3>
+      <div class="gallery">
+        <img src="https://s2-techtudo.glbimg.com/YmqjNK11Y4ZN_hxPffTEu1rkQzw=/0x0:1280x750/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2022/C/T/px9C5WSAKri5yFHECBZw/subway-surfers-revenue.jpg" alt="Sydney Tour">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeJtDRebbe-skuWDCGEWmp_nTm4f0mK4B15Q&s" alt="Cartaz Subway">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtpRH3FC_aKoImT4QTaoYLlfBsDAvL_Ed4yPzBvjQEY9KGI3Y0mbyMHcUjKk9y620iuGo&usqp=CAU" alt="Logo Subway Surfers">
+      </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: CRIAR POST -->
+    <section class="section">
+      <h3>Criar Novo Post</h3>
+      <input type="text" id="postTitle" placeholder="Título do post" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <input type="text" id="postImage" placeholder="URL da imagem (opcional)" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <textarea id="postText" placeholder="Escreva algo..." style="width:100%; height:80px; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;"></textarea>
+      <button onclick="addPost()">Publicar</button>
+      <div id="postList" style="margin-top: 20px;"></div>
+    </section>
+
+    <section class="section">
+      <h3>Comentários da Comunidade</h3>
+      <input type="text" id="username" placeholder="Seu nome">
+      <textarea id="usercomment" placeholder="Deixe um comentário..."></textarea>
+      <button onclick="addComment()">Comentar</button>
+      <div id="commentList"></div>
+    </section>
+  </div>
+
+  <script>
+    function toggleMusic() {
+      const music = document.getElementById("bg-music");
+      if (music.paused) music.play();
+      else music.pause();
+    }
+
+    function addComment() {
+      const name = document.getElementById("username").value;
+      const comment = document.getElementById("usercomment").value;
+      if (!name || !comment) return;
+      const div = document.createElement("div");
+      div.className = "comment";
+      div.innerHTML = `<strong>${name}</strong><p>${comment}</p>`;
+      document.getElementById("commentList").appendChild(div);
+      const oldComments = JSON.parse(localStorage.getItem("comments") || "[]");
+      oldComments.push({ name, comment });
+      localStorage.setItem("comments", JSON.stringify(oldComments));
+      document.getElementById("username").value = "";
+      document.getElementById("usercomment").value = "";
+    }
+
+    function login() {
+      const username = document.getElementById("inputName").value;
+      const password = document.getElementById("inputPassword").value;
+      if (!username || !password) return alert("Digite seu nome e senha!");
+      if (password !== "1234") return alert("Senha incorreta!");
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("welcome-msg").textContent = `Bem-vindo, ${username}!`;
+      document.getElementById("welcome-screen").style.display = "block";
+    }
+
+    function enterFanpage() {
+      document.getElementById("welcome-screen").style.display = "none";
+      document.getElementById("main-content").style.display = "block";
+    }
+
+    function addPost() {
+      const title = document.getElementById("postTitle").value;
+      const image = document.getElementById("postImage").value;
+      const text = document.getElementById("postText").value;
+      if (!title && !text) {
+        alert("Digite pelo menos o título ou o conteúdo!");
+        return;
+      }
+      const post = { title, image, text };
+      const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+      posts.unshift(post);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postImage").value = "";
+      document.getElementById("postText").value = "";
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const postList = document.getElementById("postList");
+      postList.innerHTML = "";
+      const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+      posts.forEach(post => {
+        const div = document.createElement("div");
+        div.className = "section";
+        div.innerHTML = `
+          <h3>${post.title}</h3>
+          ${post.image ? `<img src="${post.image}" alt="Imagem do post" style="max-width:100%; border-radius:10px; margin-bottom:10px;">` : ""}
+          <p>${post.text}</p>
+        `;
+        postList.appendChild(div);
+      });
+    }
+
+    window.onload = function () {
+      const savedComments = JSON.parse(localStorage.getItem("comments") || "[]");
+      const commentList = document.getElementById("commentList");
+      savedComments.forEach(({ name, comment }) => {
+        const div = document.createElement("div");
+        div.className = "comment";
+        div.innerHTML = `<strong>${name}</strong><p>${comment}</p>`;
+        commentList.appendChild(div);
+      });
+
+      renderPosts();
+    };
+  </script>
+</body>
+</html>

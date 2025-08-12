@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subway Surfers Fanpage - Versão Acessível</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #e7c34d, #e7c34d);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.5em;
+      color: #ff6f00;
+    }
+    .accessibility-bar {
+      background: #2196F3;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .accessibility-controls {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .accessibility-controls button {
+      background: #fff;
+      color: #2196F3;
+      border: 2px solid #2196F3;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .accessibility-controls button:hover {
+      background: #2196F3;
+      color: white;
+    }
+    .accessibility-controls button.active {
+      background: #1976D2;
+      color: white;
+      border-color: #1976D2;
+    }
+    .login-area {
+      background: #f9f9f9;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-area input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .section {
+      background: #ffffff;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #ddd;
+      max-width: 900px;
+      width: 100%;
+    }
+    .section h3 {
+      border-left: 5px solid #ff6f00;
+      padding-left: 10px;
+      color: #ff6f00;
+    }
+    .avatar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #fff3e0;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .avatar img {
+      width: 150px;
+      border-radius: 50%;
+      border: 3px solid #ff6f00;
+    }
+    .avatar-desc h2 {
+      margin: 0 0 10px;
+      color: #ff6f00;
+    }
+    iframe, video {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .gallery {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .gallery img {
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px #0003;
+    }
+    .comment {
+      background: #ffe0b2;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+    .comment:hover {
+      transform: scale(1.02);
+    }
+    .comment strong {
+      color: #d84315;
+      font-size: 1.1em;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+    button {
+      background-color: #ff6f00;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e65100;
+    }
+
+    /* Estilos para legendas e indicadores visuais */
+    .audio-indicator {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background: #4CAF50;
+      border-radius: 50%;
+      margin-left: 10px;
+      animation: pulse 1.5s infinite;
+      vertical-align: middle;
+    }
+    .audio-indicator.paused {
+      background: #f44336;
+      animation: none;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .subtitle-box {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+      line-height: 1.4;
+      display: none;
+    }
+    .subtitle-box.active {
+      display: block;
+    }
+
+    .visual-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #2196F3;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .visual-notification.show {
+      transform: translateX(0);
+    }
+
+    .sound-wave {
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: #4CAF50;
+      margin: 0 1px;
+      animation: wave 1s infinite ease-in-out;
+    }
+    .sound-wave:nth-child(2) { animation-delay: 0.1s; }
+    .sound-wave:nth-child(3) { animation-delay: 0.2s; }
+    .sound-wave:nth-child(4) { animation-delay: 0.3s; }
+    .sound-wave:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes wave {
+      0%, 40%, 100% { transform: scaleY(0.4); }
+      20% { transform: scaleY(1); }
+    }
+
+    .high-contrast {
+      filter: contrast(150%) brightness(120%);
+    }
+
+    .large-text {
+      font-size: 120% !important;
+    }
+
+    .large-text h1 { font-size: 3em !important; }
+    .large-text h2 { font-size: 2.2em !important; }
+    .large-text h3 { font-size: 1.8em !important; }
+    .large-text p, .large-text li { font-size: 1.2em !important; }
+
+    /* Estilos para o avatar de linguagem de sinais */
+    .sign-language-avatar {
+      background: #e0f7fa;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 0 10px #b2ebf2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .sign-language-avatar img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid #00bcd4;
+      margin-bottom: 15px;
+    }
+    .sign-language-avatar textarea {
+      width: calc(100% - 20px);
+      height: 100px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #00bcd4;
+      font-family: inherit;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .sign-language-avatar button {
+      background-color: #00bcd4;
+      margin-top: 15px;
+    }
+    .sign-language-avatar button:hover {
+      background-color: #0097a7;
+    }
+
+    @media (max-width: 600px) {
+      .avatar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .avatar img {
+        width: 120px;
+      }
+      .gallery img {
+        width: 100%;
+      }
+      .accessibility-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      .visual-notification {
+        right: 10px;
+        left: 10px;
+        transform: translateY(-100%);
+      }
+      .visual-notification.show {
+        transform: translateY(0);
+      }
+      .sign-language-avatar img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Acessibilidade -->
+  <div class="accessibility-bar">
+    <h3>🎧 Recursos de Acessibilidade Auditiva</h3>
+    <div class="accessibility-controls">
+      <button onclick="toggleSubtitles()" id="subtitleBtn">Ativar Legendas</button>
+      <button onclick="toggleVisualNotifications()" id="notificationBtn">Notificações Visuais</button>
+      <button onclick="toggleHighContrast()" id="contrastBtn">Alto Contraste</button>
+      <button onclick="toggleLargeText()" id="textSizeBtn">Texto Grande</button>
+      <button onclick="toggleSoundVisualization()" id="soundVisBtn">Visualização de Som</button>
+    </div>
+  </div>
+
+  <!-- Notificação Visual -->
+  <div id="visualNotification" class="visual-notification">
+    <span id="notificationText">Música iniciada</span>
+  </div>
+
+  <div id="login-screen">
+    <section class="login-area">
+      <h3>Entrar na Plataforma</h3>
+      <input id="inputName" type="text" placeholder="Usuário" aria-label="Nome de usuário">
+      <input id="inputPassword" type="password" placeholder="Senha (ex: 1234)" aria-label="Senha">
+      <button onclick="login()">Entrar</button>
+    </section>
+  </div>
+
+  <div id="welcome-screen" style="display:none; text-align:center;">
+    <h2 id="welcome-msg" style="color:#ff6f00;"></h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhbIUtPZVVplN47TFTVTl8o7vl-7oOwGwiuQ&s" alt="Subway Surfers Entrada" style="width:100%; max-width:700px; border-radius:15px; box-shadow: 0 0 10px #444;">
+    <br>
+    <button onclick="enterFanpage()">Continuar</button>
+  </div>
+
+  <div id="main-content" style="display:none;">
+    <header>
+      <h1>Subway Surfers Fanpage</h1>
+      <p>Postado por: <strong>@jogadorTopJake</strong></p>
+    </header>
+
+    <!-- Nova Seção: Avatar de Linguagem de Sinais -->
+    <section class="sign-language-avatar">
+      <h3>🗣️ Avatar de Linguagem de Sinais</h3>
+      <img src="avatar_libras.jpg" alt="Avatar de Linguagem de Sinais">
+      <p>Este avatar pode interpretar o texto da página para você. Clique no botão "Interpretar" para ver a interpretação do conteúdo principal.</p>
+      <textarea id="signLanguageText" placeholder="O texto interpretado aparecerá aqui..." readonly></textarea>
+      <button onclick="interpretPageContent()">Interpretar Conteúdo Principal</button>
+    </section>
+
+    <section class="avatar">
+      <img src="https://static.wikia.nocookie.net/subwaysurfers/images/c/c8/Jake1.png/revision/latest/scale-to-width-down/1200?cb=20190713210244&path-prefix=pt-br" alt="Avatar do personagem Jake do Subway Surfers">
+      <div class="avatar-desc">
+        <h2>Jake - O Surfista Urbano</h2>
+        <p>Jake é o protagonista do Subway Surfers. Sempre fugindo do inspetor e seu cão, ele domina os trilhos com muito estilo, pulando trens e colecionando moedas pelo mundo!</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Sobre o Jogo</h3>
+      <p><strong>Subway Surfers</strong> é um jogo de corrida infinita em que o jogador deve desviar de obstáculos, pular trens e coletar moedas enquanto foge da polícia. É colorido, rápido e cheio de upgrades!</p>
+      <ul>
+        <li>Lançamento: 2012</li>
+        <li>Gênero: Corrida infinita</li>
+        <li>Disponível para: Android, iOS</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h3>Trailer</h3>
+      <iframe height="400" src="https://www.youtube.com/embed/L_fcrOyoWZ8?start=1&cc_load_policy=1" title="Trailer Subway Surfers com legendas" frameborder="0" allowfullscreen></iframe>
+      <div id="videoSubtitles" class="subtitle-box">
+        <p>🎬 Vídeo: Trailer oficial do Subway Surfers mostrando gameplay e personagens</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Trilha Sonora</h3>
+      <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_516f6cf00d.mp3?filename=adventure-theme-13276.mp3" loop></audio>
+      <button onclick="toggleMusic()">
+        Tocar/Parar Música
+        <span id="audioIndicator" class="audio-indicator paused"></span>
+        <span id="soundWaves" style="display: none;">
+          <span class="sound-wave"></span>
+          <span class="sound-wave"></span>
+          <span class="sound-wave"></span>
+          <span class="sound-wave"></span>
+          <span class="sound-wave"></span>
+        </span>
+      </button>
+      <div id="musicSubtitles" class="subtitle-box">
+        <p>🎵 Música de fundo: Tema de aventura instrumental tocando</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Galeria</h3>
+      <div class="gallery">
+        <img src="https://s2-techtudo.glbimg.com/YmqjNK11Y4ZN_hxPffTEu1rkQzw=/0x0:1280x750/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2022/C/T/px9C5WSAKri5yFHECBZw/subway-surfers-revenue.jpg" alt="Imagem do jogo Subway Surfers mostrando o personagem correndo pelos trilhos de Sydney">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeJtDRebbe-skuWDCGEWmp_nTm4f0mK4B15Q&s" alt="Cartaz promocional do Subway Surfers com personagens principais">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtpRH3FC_aKoImT4QTaoYLlfBsDAvL_Ed4yPzBvjQEY9KGI3Y0mbyMHcUjKk9y620iuGo&usqp=CAU" alt="Logo oficial do Subway Surfers">
+      </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: CRIAR POST -->
+    <section class="section">
+      <h3>Criar Novo Post</h3>
+      <input type="text" id="postTitle" placeholder="Título do post" aria-label="Título do post" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <input type="text" id="postImage" placeholder="URL da imagem (opcional)" aria-label="URL da imagem" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <textarea id="postText" placeholder="Escreva algo..." aria-label="Conteúdo do post" style="width:100%; height:80px; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;"></textarea>
+      <button onclick="addPost()">Publicar</button>
+      <div id="postList" style="margin-top: 20px;"></div>
+    </section>
+
+    <section class="section">
+      <h3>Comentários da Comunidade</h3>
+      <input type="text" id="username" placeholder="Seu nome" aria-label="Seu nome">
+      <textarea id="usercomment" placeholder="Deixe um comentário..." aria-label="Seu comentário"></textarea>
+      <button onclick="addComment()">Comentar</button>
+      <div id="commentList"></div>
+    </section>
+  </div>
+
+  <script>
+    // Variáveis de controle de acessibilidade
+    let subtitlesEnabled = false;
+    let visualNotificationsEnabled = false;
+    let highContrastEnabled = false;
+    let largeTextEnabled = false;
+    let soundVisualizationEnabled = false;
+
+    // Função para mostrar notificação visual
+    function showVisualNotification(message) {
+      if (!visualNotificationsEnabled) return;
+      
+      const notification = document.getElementById("visualNotification");
+      const text = document.getElementById("notificationText");
+      text.textContent = message;
+      notification.classList.add("show");
+      
+      setTimeout(() => {
+        notification.classList.remove("show");
+      }, 3000);
+    }
+
+    // Função para alternar legendas
+    function toggleSubtitles() {
+      subtitlesEnabled = !subtitlesEnabled;
+      const btn = document.getElementById("subtitleBtn");
+      const subtitleBoxes = document.querySelectorAll(".subtitle-box");
+      
+      if (subtitlesEnabled) {
+        btn.textContent = "Desativar Legendas";
+        btn.classList.add("active");
+        subtitleBoxes.forEach(box => box.classList.add("active"));
+        showVisualNotification("Legendas ativadas");
+      } else {
+        btn.textContent = "Ativar Legendas";
+        btn.classList.remove("active");
+        subtitleBoxes.forEach(box => box.classList.remove("active"));
+        showVisualNotification("Legendas desativadas");
+      }
+    }
+
+    // Função para alternar notificações visuais
+    function toggleVisualNotifications() {
+      visualNotificationsEnabled = !visualNotificationsEnabled;
+      const btn = document.getElementById("notificationBtn");
+      
+      if (visualNotificationsEnabled) {
+        btn.textContent = "Desativar Notificações";
+        btn.classList.add("active");
+        showVisualNotification("Notificações visuais ativadas");
+      } else {
+        btn.textContent = "Notificações Visuais";
+        btn.classList.remove("active");
+      }
+    }
+
+    // Função para alternar alto contraste
+    function toggleHighContrast() {
+      highContrastEnabled = !highContrastEnabled;
+      const btn = document.getElementById("contrastBtn");
+      
+      if (highContrastEnabled) {
+        document.body.classList.add("high-contrast");
+        btn.textContent = "Contraste Normal";
+        btn.classList.add("active");
+        showVisualNotification("Alto contraste ativado");
+      } else {
+        document.body.classList.remove("high-contrast");
+        btn.textContent = "Alto Contraste";
+        btn.classList.remove("active");
+        showVisualNotification("Contraste normal");
+      }
+    }
+
+    // Função para alternar tamanho do texto
+    function toggleLargeText() {
+      largeTextEnabled = !largeTextEnabled;
+      const btn = document.getElementById("textSizeBtn");
+      
+      if (largeTextEnabled) {
+        document.body.classList.add("large-text");
+        btn.textContent = "Texto Normal";
+        btn.classList.add("active");
+        showVisualNotification("Texto grande ativado");
+      } else {
+        document.body.classList.remove("large-text");
+        btn.textContent = "Texto Grande";
+        btn.classList.remove("active");
+        showVisualNotification("Texto normal");
+      }
+    }
+
+    // Função para alternar visualização de som
+    function toggleSoundVisualization() {
+      soundVisualizationEnabled = !soundVisualizationEnabled;
+      const btn = document.getElementById("soundVisBtn");
+      
+      if (soundVisualizationEnabled) {
+        btn.textContent = "Desativar Visualização";
+        btn.classList.add("active");
+        showVisualNotification("Visualização de som ativada");
+      } else {
+        btn.textContent = "Visualização de Som";
+        btn.classList.remove("active");
+        showVisualNotification("Visualização de som desativada");
+      }
+    }
+
+    // Função original de música com melhorias de acessibilidade
+    function toggleMusic() {
+      const music = document.getElementById("bg-music");
+      const indicator = document.getElementById("audioIndicator");
+      const soundWaves = document.getElementById("soundWaves");
+      
+      if (music.paused) {
+        music.play();
+        indicator.classList.remove("paused");
+        if (soundVisualizationEnabled) {
+          soundWaves.style.display = "inline-block";
+        }
+        showVisualNotification("Música iniciada");
+        
+        if (subtitlesEnabled) {
+          document.getElementById("musicSubtitles").classList.add("active");
+        }
+      } else {
+        music.pause();
+        indicator.classList.add("paused");
+        soundWaves.style.display = "none";
+        showVisualNotification("Música pausada");
+        
+        document.getElementById("musicSubtitles").classList.remove("active");
+      }
+    }
+
+    // Função para adicionar comentário com notificação
+    function addComment() {
+      const name = document.getElementById("username").value;
+      const comment = document.getElementById("usercomment").value;
+      if (!name || !comment) {
+        showVisualNotification("Preencha nome e comentário");
+        return;
+      }
+      const div = document.createElement("div");
+      div.className = "comment";
+      div.innerHTML = `<strong>${name}</strong><p>${comment}</p>`;
+      document.getElementById("commentList").appendChild(div);
+      const oldComments = JSON.parse(localStorage.getItem("comments") || "[]");
+      oldComments.push({ name, comment });
+      localStorage.setItem("comments", JSON.stringify(oldComments));
+      document.getElementById("username").value = "";
+      document.getElementById("usercomment").value = "";
+      showVisualNotification("Comentário adicionado");
+    }
+
+    // Função de login com melhorias
+    function login() {
+      const username = document.getElementById("inputName").value;
+      const password = document.getElementById("inputPassword").value;
+      if (!username || !password) {
+        showVisualNotification("Digite nome e senha");
+        return;
+      }
+      if (password !== "1234") {
+        showVisualNotification("Senha incorreta");
+        return;
+      }
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("welcome-msg").textContent = `Bem-vindo, ${username}!`;
+      document.getElementById("welcome-screen").style.display = "block";
+      showVisualNotification("Login realizado com sucesso");
+    }
+
+    function enterFanpage() {
+      document.getElementById("welcome-screen").style.display = "none";
+      document.getElementById("main-content").style.display = "block";
+      showVisualNotification("Bem-vindo à fanpage");
+    }
+
+    function addPost() {
+      const title = document.getElementById("postTitle").value;
+      const image = document.getElementById("postImage").value;
+      const text = document.getElementById("postText").value;
+      if (!title && !text) {
+        showVisualNotification("Digite título ou conteúdo");
+        return;
+      }
+      const post = { title, image, text };
+      const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+      posts.unshift(post);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postImage").value = "";
+      document.getElementById("postText").value = "";
+      renderPosts();
+      showVisualNotification("Post publicado");
+    }
+
+    function renderPosts() {
+      const postList = document.getElementById("postList");
+      postList.innerHTML = "";
+      const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+      posts.forEach(post => {
+        const div = document.createElement("div");
+        div.className = "section";
+        div.innerHTML = `
+          <h3>${post.title}</h3>
+          ${post.image ? `<img src="${post.image}" alt="Imagem do post: ${post.title}" style="max-width:100%; border-radius:10px; margin-bottom:10px;">` : ""}
+          <p>${post.text}</p>
+        `;
+        postList.appendChild(div);
+      });
+    }
+
+    // Função para interpretar o conteúdo principal da página
+    function interpretPageContent() {
+      const mainContentDiv = document.getElementById("main-content");
+      let textToInterpret = "";
+
+      // Coletar texto de seções relevantes
+      const sections = mainContentDiv.querySelectorAll(".section, .avatar");
+      sections.forEach(section => {
+        // Excluir a seção do próprio avatar de linguagem de sinais para evitar loop
+        if (!section.classList.contains("sign-language-avatar")) {
+          const paragraphs = section.querySelectorAll("p, h1, h2, h3, li");
+          paragraphs.forEach(p => {
+            textToInterpret += p.textContent + "\n";
+          });
+        }
+      });
+      
+      // Remover espaços extras e quebras de linha duplicadas
+      textToInterpret = textToInterpret.replace(/\n\s*\n/g, "\n").trim();
+
+      document.getElementById("signLanguageText").value = textToInterpret;
+      showVisualNotification("Conteúdo principal interpretado");
+    }
+
+    // Inicialização com melhorias de acessibilidade
+    window.onload = function () {
+      const savedComments = JSON.parse(localStorage.getItem("comments") || "[]");
+      const commentList = document.getElementById("commentList");
+      savedComments.forEach(({ name, comment }) => {
+        const div = document.createElement("div");
+        div.className = "comment";
+        div.innerHTML = `<strong>${name}</strong><p>${comment}</p>`;
+        commentList.appendChild(div);
+      });
+
+      renderPosts();
+      
+      // Ativar notificações visuais por padrão
+      toggleVisualNotifications();
+      
+      // Adicionar eventos de teclado para acessibilidade
+      document.addEventListener("keydown", function(e) {
+        // Alt + S para alternar legendas
+        if (e.altKey && e.key === "s") {
+          e.preventDefault();
+          toggleSubtitles();
+        }
+        // Alt + N para alternar notificações
+        if (e.altKey && e.key === "n") {
+          e.preventDefault();
+          toggleVisualNotifications();
+        }
+        // Alt + C para alternar contraste
+        if (e.altKey && e.key === "c") {
+          e.preventDefault();
+          toggleHighContrast();
+        }
+        // Alt + T para alternar tamanho do texto
+        if (e.altKey && e.key === "t") {
+          e.preventDefault();
+          toggleLargeText();
+        }
+        // Alt + V para alternar visualização de som
+        if (e.altKey && e.key === "v") {
+          e.preventDefault();
+          toggleSoundVisualization();
+        }
+      });
+      
+      showVisualNotification("Site carregado - Use Alt+S para legendas");
+    };
+  </script>
+</body>
+</html>
+
